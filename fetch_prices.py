@@ -47,6 +47,11 @@ SYMBOLS = [
     ("GBPUSD=X", "gbpusd", "GBP/USD", "Currencies", "FX:GBPUSD", 4),
     ("AUDUSD=X", "audusd", "AUD/USD", "Currencies", "FX:AUDUSD", 4),
     ("USDCNY=X", "usdcny", "USD/CNY", "Currencies", "FX_IDC:USDCNY", 4),
+    ("USDHKD=X", "usdhkd", "USD/HKD", "Currencies", "FX_IDC:USDHKD", 4),
+    ("USDKRW=X", "usdkrw", "USD/KRW", "Currencies", "FX_IDC:USDKRW", 2),
+    ("USDTWD=X", "usdtwd", "USD/TWD", "Currencies", "FX_IDC:USDTWD", 3),
+    ("USDTHB=X", "usdthb", "USD/THB", "Currencies", "FX_IDC:USDTHB", 3),
+    ("USDIDR=X", "usdidr", "USD/IDR", "Currencies", "FX_IDC:USDIDR", 0),
     ("DX-Y.NYB", "dxy", "US dollar index", "Currencies", "TVC:DXY", 2),
     # Commodities (front-month futures)
     ("BZ=F", "brent", "Brent crude", "Commodities", "ICEEUR:BRN1!", 2),
