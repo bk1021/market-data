@@ -1,0 +1,44 @@
+# Save this in your repo as .github/workflows/update-prices.yml
+name: Update market prices
+
+on:
+  schedule:
+    - cron: "30 22 * * *"   # 22:30 UTC = 6:30 AM Singapore, every day
+  workflow_dispatch:         # adds a "Run workflow" button for running it by hand
+
+permissions:
+  contents: write            # lets the job save the new prices back to the repo
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install yfinance
+        run: pip install --upgrade yfinance
+
+      - name: Fetch prices
+        run: python fetch_prices.py
+
+      - name: Save new prices
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No new prices."
+          else
+            git commit -m "Prices $(date -u +%Y-%m-%d)"
+            git push
+          fi
