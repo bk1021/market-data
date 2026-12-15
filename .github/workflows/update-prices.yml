@@ -3,7 +3,8 @@ name: Update market prices
 
 on:
   schedule:
-    - cron: "30 22 * * *"   # 22:30 UTC = 6:30 AM Singapore, every day
+    - cron: "47 22 * * *"   # 22:47 UTC = 6:47 AM Singapore, every day
+    - cron: "17 23 * * *"   # 23:17 UTC = 7:17 AM Singapore, backup if the first is skipped
   workflow_dispatch:         # adds a "Run workflow" button for running it by hand
 
 permissions:
