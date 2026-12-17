@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T02:49:34+00:00",
+ "updated_at": "2026-12-17T03:19:32+00:00",
  "failed": 0,
  "symbols": [
   {
@@ -12,7 +12,7 @@
    "file": "spx.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 507,
    "last_date": "2026-12-16"
   },
@@ -26,7 +26,7 @@
    "file": "nasdaq.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 507,
    "last_date": "2026-12-16"
   },
@@ -40,7 +40,7 @@
    "file": "dow.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 507,
    "last_date": "2026-12-16"
   },
@@ -54,7 +54,7 @@
    "file": "vix.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 510,
    "last_date": "2026-12-16"
   },
@@ -68,7 +68,7 @@
    "file": "nikkei.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 492,
    "last_date": "2026-12-17"
   },
@@ -82,7 +82,7 @@
    "file": "kospi.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 493,
    "last_date": "2026-12-17"
   },
@@ -96,7 +96,7 @@
    "file": "taiex.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 492,
    "last_date": "2026-12-17"
   },
@@ -110,7 +110,7 @@
    "file": "hsi.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 499,
    "last_date": "2026-12-17"
   },
@@ -124,7 +124,7 @@
    "file": "shanghai.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 492,
    "last_date": "2026-12-17"
   },
@@ -138,7 +138,7 @@
    "file": "sti.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 510,
    "last_date": "2026-12-17"
   },
@@ -152,7 +152,7 @@
    "file": "klci.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 496,
    "last_date": "2026-12-17"
   },
@@ -166,7 +166,7 @@
    "file": "ftse.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 512,
    "last_date": "2026-12-16"
   },
@@ -180,7 +180,7 @@
    "file": "dax.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 512,
    "last_date": "2026-12-16"
   },
@@ -194,7 +194,7 @@
    "file": "usdsgd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 526,
    "last_date": "2026-12-17"
   },
@@ -208,7 +208,7 @@
    "file": "usdmyr.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 526,
    "last_date": "2026-12-17"
   },
@@ -222,7 +222,7 @@
    "file": "sgdmyr.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 524,
    "last_date": "2026-12-17"
   },
@@ -236,7 +236,7 @@
    "file": "eurusd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 524,
    "last_date": "2026-12-17"
   },
@@ -250,7 +250,7 @@
    "file": "usdjpy.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 524,
    "last_date": "2026-12-17"
   },
@@ -264,7 +264,7 @@
    "file": "gbpusd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 525,
    "last_date": "2026-12-17"
   },
@@ -278,7 +278,7 @@
    "file": "audusd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 526,
    "last_date": "2026-12-17"
   },
@@ -292,7 +292,7 @@
    "file": "usdcny.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 526,
    "last_date": "2026-12-17"
   },
@@ -306,7 +306,7 @@
    "file": "usdhkd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 526,
    "last_date": "2026-12-17"
   },
@@ -320,7 +320,7 @@
    "file": "usdkrw.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 526,
    "last_date": "2026-12-17"
   },
@@ -334,7 +334,7 @@
    "file": "usdtwd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 524,
    "last_date": "2026-12-17"
   },
@@ -348,7 +348,7 @@
    "file": "usdthb.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 524,
    "last_date": "2026-12-17"
   },
@@ -362,9 +362,9 @@
    "file": "usdidr.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
-   "rows": 525,
-   "last_date": "2026-12-16"
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
+   "rows": 526,
+   "last_date": "2026-12-17"
   },
   {
    "symbol": "DX-Y.NYB",
@@ -376,7 +376,7 @@
    "file": "dxy.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 509,
    "last_date": "2026-12-16"
   },
@@ -390,7 +390,7 @@
    "file": "brent.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 509,
    "last_date": "2026-12-16"
   },
@@ -404,7 +404,7 @@
    "file": "wti.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 509,
    "last_date": "2026-12-16"
   },
@@ -418,7 +418,7 @@
    "file": "gold.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 509,
    "last_date": "2026-12-16"
   },
@@ -432,7 +432,7 @@
    "file": "silver.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 509,
    "last_date": "2026-12-16"
   },
@@ -446,7 +446,7 @@
    "file": "copper.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 509,
    "last_date": "2026-12-16"
   },
@@ -460,7 +460,7 @@
    "file": "natgas.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-17T02:49:34+00:00",
+   "last_ok_run": "2026-12-17T03:19:32+00:00",
    "rows": 509,
    "last_date": "2026-12-16"
   }
