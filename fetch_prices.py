@@ -90,15 +90,23 @@ def write_csv(path, rows, decimals):
 
 def fetch(symbol, start):
     """Daily bars from `start` (a date) to now, as {date: [o, h, l, c]}."""
+    # Ask for bars up to two days ahead. With no end date, yfinance stops at
+    # "now" and drops the newest Asian bar after Asia's midnight, so Asian
+    # indices came in a day behind.
+    end = date.today() + timedelta(days=2)
     last_err = None
     for attempt in range(RETRIES):
         try:
-            df = yf.Ticker(symbol).history(start=start.isoformat(), interval="1d",
-                                           auto_adjust=False, actions=False)
+            df = yf.Ticker(symbol).history(start=start.isoformat(), end=end.isoformat(),
+                                           interval="1d", auto_adjust=False, actions=False)
             if df is None or df.empty:
                 raise RuntimeError("no rows returned")
             out = {}
+            now_utc = datetime.now(timezone.utc)
             for ts, r in df.iterrows():
+                if ts > now_utc:  # a day that hasn't started yet; never save it
+                    print(f"skip {symbol:10} bar stamped {ts} is in the future")
+                    continue
                 vals = [r["Open"], r["High"], r["Low"], r["Close"]]
                 if any(v is None or (isinstance(v, float) and math.isnan(v)) for v in vals):
                     continue
