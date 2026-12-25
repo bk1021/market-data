@@ -19,6 +19,7 @@ import os
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import requests
 import yfinance as yf
@@ -69,18 +70,20 @@ OVERLAP_DAYS = 14           # later runs re-fetch this many days
 KEEP_DAYS = 3 * 366         # older bars are trimmed to keep files small
 RETRIES = 4
 
-# Backup sources for the Asian indices. Yahoo often posts a finished Asian day
-# a day or two late, so these fill in dates Yahoo doesn't have yet. Yahoo's bar
-# always wins when both have a day, and a backup failure never stops the run.
-#   file id: (Stooq symbol, CNBC symbol)
+# Backup source for the Asian indices. Yahoo often posts a finished Asian day
+# a day or two late, so CNBC's quote feed fills in the latest session when
+# Yahoo doesn't have it yet. Yahoo's bar always wins when both have a day, and
+# a backup failure never stops the run. (Stooq was tried on Dec 24 and sent a
+# web page instead of prices to GitHub's runners, so it isn't used.)
+#   file id: (CNBC symbol, exchange time zone)
 BACKUP = {
-    "nikkei": ("^nkx", ".N225"),
-    "kospi": ("^kospi", ".KS11"),
-    "taiex": ("^twse", ".TWII"),
-    "hsi": ("^hsi", ".HSI"),
-    "shanghai": ("^shc", ".SSEC"),
-    "sti": ("^sti", ".STI"),
-    "klci": ("^klci", ".KLSE"),
+    "nikkei": (".N225", "Asia/Tokyo"),
+    "kospi": (".KS11", "Asia/Seoul"),
+    "taiex": (".TWII", "Asia/Taipei"),
+    "hsi": (".HSI", "Asia/Hong_Kong"),
+    "shanghai": (".SSEC", "Asia/Shanghai"),
+    "sti": (".STI", "Asia/Singapore"),
+    "klci": (".KLSE", "Asia/Kuala_Lumpur"),
 }
 HEADERS = {"User-Agent": "Mozilla/5.0 (market-data price job)"}
 
@@ -89,26 +92,7 @@ def _num(x):
     return float(str(x).replace(",", "").strip())
 
 
-def stooq_bars(symbol, start):
-    """Daily bars from Stooq's free CSV download, as {date: [o, h, l, c]}."""
-    r = requests.get("https://stooq.com/q/d/l/", headers=HEADERS, timeout=20,
-                     params={"s": symbol, "i": "d", "d1": start.strftime("%Y%m%d"),
-                             "d2": (date.today() + timedelta(days=1)).strftime("%Y%m%d")})
-    r.raise_for_status()
-    lines = r.text.strip().splitlines()
-    if not lines or not lines[0].lower().startswith("date,open,high,low,close"):
-        raise RuntimeError(f"not a price file: {r.text[:80]!r}")
-    out = {}
-    for line in lines[1:]:
-        p = line.split(",")
-        try:
-            out[p[0]] = [_num(p[1]), _num(p[2]), _num(p[3]), _num(p[4])]
-        except (ValueError, IndexError):
-            continue
-    return out
-
-
-def cnbc_bar(symbol):
+def cnbc_bar(symbol, tz):
     """The latest finished session from CNBC's quote feed, as {date: [o, h, l, c]}."""
     r = requests.get("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol",
                      headers=HEADERS, timeout=20,
@@ -116,37 +100,37 @@ def cnbc_bar(symbol):
                              "partnerId": "2", "fund": "1", "exthrs": "1", "output": "json"})
     r.raise_for_status()
     q = r.json()["FormattedQuoteResult"]["FormattedQuote"][0]
-    t = datetime.fromisoformat(q["last_time"])  # e.g. 2026-12-23T15:30:00.000+0900
+    # last_time usually carries an offset (2026-12-23T15:30:00.000+0900), but
+    # the Nikkei's came without one on Dec 24, so read a bare time as the
+    # exchange's own clock.
+    t = datetime.fromisoformat(q["last_time"])
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=ZoneInfo(tz))
     if datetime.now(timezone.utc) - t < timedelta(minutes=45):
         return {}  # market may still be trading; wait for the close
     o, h, l, c = (_num(q[k]) for k in ("open", "high", "low", "last"))
-    return {q["last_time"][:10]: [o, h, l, c]}  # the exchange's own date
+    return {t.astimezone(ZoneInfo(tz)).date().isoformat(): [o, h, l, c]}
 
 
 def fill_from_backup(sid, rows, start):
-    """Add days Yahoo lacks from the backup sources. Returns the dates added."""
+    """Add the latest session from CNBC if Yahoo lacks it. Returns the dates added."""
     if sid not in BACKUP or not rows:
         return []
-    stooq_sym, cnbc_sym = BACKUP[sid]
+    cnbc_sym, tz = BACKUP[sid]
     ref = rows[max(rows)][3]  # latest Yahoo close, to catch a bad or scaled price
-    today = date.today()
-    found = {}
-    for label, get in (("cnbc", lambda: cnbc_bar(cnbc_sym)),
-                       ("stooq", lambda: stooq_bars(stooq_sym, start))):
-        try:
-            got = get()
-            print(f"     {sid:10} {label}: {len(got)} bars" + (f", last {max(got)}" if got else ""))
-            for d, v in got.items():
-                if v[3] <= 0 or abs(v[3] / ref - 1) > 0.15:
-                    print(f"     {sid:10} {label} skipped {d}: close {v[3]} too far from {ref}")
-                    continue
-                found.setdefault(d, v)  # CNBC first for the newest day
-        except Exception as e:
-            print(f"     {sid:10} {label} failed: {str(e)[:120]}")
+    try:
+        got = cnbc_bar(cnbc_sym, tz)
+        print(f"     {sid:10} cnbc: {len(got)} bars" + (f", last {max(got)}" if got else ""))
+    except Exception as e:
+        print(f"     {sid:10} cnbc failed: {str(e)[:120]}")
+        return []
     added = []
-    for d, (o, h, l, c) in sorted(found.items()):
+    for d, (o, h, l, c) in sorted(got.items()):
         day = date.fromisoformat(d)
-        if d in rows or day > today or day.weekday() >= 5 or day < start:
+        if d in rows or day > date.today() or day.weekday() >= 5 or day < start:
+            continue
+        if c <= 0 or abs(c / ref - 1) > 0.15:
+            print(f"     {sid:10} cnbc skipped {d}: close {c} too far from {ref}")
             continue
         o = o if o > 0 else c
         rows[d] = [o, max(h, o, c), min(l, o, c) if l > 0 else min(o, c), c]
