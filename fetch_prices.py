@@ -12,13 +12,14 @@ Output (all under data/):
 To add or remove a market, edit the SYMBOLS list only.
 
 Futures (Brent, WTI, gold, silver, copper, natural gas) are fetched from one
-named contract at a time, not Yahoo's "=F" line. Around each monthly switch,
-Yahoo's =F history stays on the expiring contract while its newest row comes
-from the next one, so the day's change mixed two contracts (Brent showed
--3.58% on Dec 29, 2026 when the March contract fell about 1.3%). When the job
-moves to the next contract, every older row is scaled by next/old on a day
-both traded, so consecutive closes always compare like with like and the
-latest price is the real price of the contract in use. See FUTURES below.
+named contract at a time, not Yahoo's "=F" line: the front month, up to its
+last trading day (metals: up to the day before delivery notices start). Around
+each monthly switch, Yahoo's =F history stays on the expiring contract while
+its newest row comes from the next one, so the day's change mixed two
+contracts (Brent showed -3.58% on Dec 29, 2026; February fell 0.87%). When the
+job moves to the next contract, every older row is scaled by next/old on a day
+both traded, so consecutive closes always compare one contract and the latest
+price is the real price of the contract in use. See FUTURES below.
 """
 
 import csv
@@ -75,18 +76,19 @@ SYMBOLS = [
 
 # Named contracts for the futures above, so every close in a file comes from
 # the same contract as its neighbour. Yahoo ticker: root + month code + yy +
-# exchange, e.g. BZH27.NYM = Brent March 2027.
-#   file id: (root, exchange, contract months, months before, day of month)
-# The job moves to the next contract on that day of the month that many
-# months before the contract month: a few days before the contract stops
-# trading (crude, gas) or before delivery notices start (metals).
+# exchange, e.g. BZG27.NYM = Brent February 2027.
+#   file id: (root, exchange, contract months, rule for the last day followed)
+# Each file follows the front month, the contract that news reports quote,
+# up to its last trading day, and moves to the next contract the day after.
+# The metals move the day before delivery notices start, because from then
+# on news quotes the next active month. Only fixed-date holidays are counted.
 FUTURES = {
-    "brent": ("BZ", "NYM", range(1, 13), 2, 25),    # expires last business day 2 months before
-    "wti": ("CL", "NYM", range(1, 13), 1, 15),      # expires about the 20th of the month before
-    "natgas": ("NG", "NYM", range(1, 13), 1, 20),   # expires 3 business days before the month
-    "gold": ("GC", "CMX", (2, 4, 6, 8, 10, 12), 1, 24),
-    "silver": ("SI", "CMX", (3, 5, 7, 9, 12), 1, 24),
-    "copper": ("HG", "CMX", (3, 5, 7, 9, 12), 1, 24),
+    "brent": ("BZ", "NYM", range(1, 13), "brent"),   # last business day, 2 months before
+    "wti": ("CL", "NYM", range(1, 13), "wti"),       # 3 business days before the 25th, month before
+    "natgas": ("NG", "NYM", range(1, 13), "natgas"),  # 3 business days before the month starts
+    "gold": ("GC", "CMX", (2, 4, 6, 8, 10, 12), "metal"),
+    "silver": ("SI", "CMX", (3, 5, 7, 9, 12), "metal"),
+    "copper": ("HG", "CMX", (3, 5, 7, 9, 12), "metal"),
 }
 MONTH_CODES = "FGHJKMNQUVXZ"
 
@@ -164,15 +166,49 @@ def fill_from_backup(sid, rows, start):
     return added
 
 
+HOLIDAYS = {(1, 1), (7, 4), (12, 25)}  # fixed-date exchange holidays; others not counted
+
+
+def _bday_back(d, n=0):
+    """The business day n business days before d (n=0: d, or the business day before it)."""
+    def off(x):
+        return x.weekday() >= 5 or (x.month, x.day) in HOLIDAYS
+    while off(d):
+        d -= timedelta(days=1)
+    for _ in range(n):
+        d -= timedelta(days=1)
+        while off(d):
+            d -= timedelta(days=1)
+    return d
+
+
+def _month(y, m, back):
+    """(year, month) `back` months before y-m."""
+    i = y * 12 + (m - 1) - back
+    return i // 12, i % 12 + 1
+
+
+def last_day_followed(rule, y, m):
+    """The last day a file follows the contract for month m of year y."""
+    if rule == "brent":  # last business day of the second month before
+        py, pm = _month(y, m, 1)
+        return _bday_back(date(py, pm, 1) - timedelta(days=1))
+    if rule == "wti":  # 3 business days before the 25th (or the business day before it), month before
+        py, pm = _month(y, m, 1)
+        return _bday_back(_bday_back(date(py, pm, 25)), 3)
+    if rule == "natgas":  # 3 business days before the first day of the month
+        return _bday_back(date(y, m, 1) - timedelta(days=1), 2)
+    if rule == "metal":  # the day before first notice day (last business day of the month before)
+        return _bday_back(_bday_back(date(y, m, 1) - timedelta(days=1)), 1)
+    raise ValueError(rule)
+
+
 def active_contract(sid, day):
     """The Yahoo ticker of the contract this file follows on `day`."""
-    root, exch, months, before, roll_day = FUTURES[sid]
+    root, exch, months, rule = FUTURES[sid]
     for k in range(0, 30):
-        y, m = day.year + (day.month - 1 + k) // 12, (day.month - 1 + k) % 12 + 1
-        if m not in months:
-            continue
-        ry, rm = y + (m - 1 - before) // 12, (m - 1 - before) % 12 + 1
-        if date(ry, rm, roll_day) > day:
+        y, m = _month(day.year, day.month, -k)
+        if m in months and last_day_followed(rule, y, m) >= day:
             return f"{root}{MONTH_CODES[m - 1]}{y % 100:02d}.{exch}"
     raise RuntimeError(f"no contract found for {sid}")
 
