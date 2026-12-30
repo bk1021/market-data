@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T22:40:42+00:00",
+ "updated_at": "2026-12-30T23:47:56+00:00",
  "failed": 0,
  "symbols": [
   {
@@ -12,9 +12,9 @@
    "file": "spx.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 515,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 516,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "^IXIC",
@@ -26,9 +26,9 @@
    "file": "nasdaq.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 515,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 516,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "^DJI",
@@ -40,9 +40,9 @@
    "file": "dow.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 515,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 516,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "^VIX",
@@ -54,9 +54,9 @@
    "file": "vix.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 518,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 519,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "^N225",
@@ -67,13 +67,13 @@
    "decimals": 2,
    "file": "nikkei.csv",
    "backup_days": [
-    "2026-12-29"
+    "2026-12-30"
    ],
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 500,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 501,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "^KS11",
@@ -84,13 +84,13 @@
    "decimals": 2,
    "file": "kospi.csv",
    "backup_days": [
-    "2026-12-29"
+    "2026-12-30"
    ],
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 500,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 501,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "^TWII",
@@ -101,13 +101,13 @@
    "decimals": 2,
    "file": "taiex.csv",
    "backup_days": [
-    "2026-12-29"
+    "2026-12-30"
    ],
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 499,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 500,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "^HSI",
@@ -118,13 +118,13 @@
    "decimals": 2,
    "file": "hsi.csv",
    "backup_days": [
-    "2026-12-29"
+    "2026-12-30"
    ],
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 506,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 507,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "000001.SS",
@@ -135,13 +135,13 @@
    "decimals": 2,
    "file": "shanghai.csv",
    "backup_days": [
-    "2026-12-29"
+    "2026-12-30"
    ],
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 500,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 501,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "^STI",
@@ -152,13 +152,13 @@
    "decimals": 2,
    "file": "sti.csv",
    "backup_days": [
-    "2026-12-29"
+    "2026-12-30"
    ],
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 517,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 518,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "^KLSE",
@@ -169,13 +169,13 @@
    "decimals": 2,
    "file": "klci.csv",
    "backup_days": [
-    "2026-12-29"
+    "2026-12-30"
    ],
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 503,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 504,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "^FTSE",
@@ -187,9 +187,9 @@
    "file": "ftse.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 519,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 520,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "^GDAXI",
@@ -201,7 +201,7 @@
    "file": "dax.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
    "rows": 519,
    "last_date": "2026-12-29"
   },
@@ -215,9 +215,9 @@
    "file": "usdsgd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 535,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 536,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "USDMYR=X",
@@ -229,9 +229,9 @@
    "file": "usdmyr.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 535,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 536,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "SGDMYR=X",
@@ -243,9 +243,9 @@
    "file": "sgdmyr.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 532,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 533,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "EURUSD=X",
@@ -257,9 +257,9 @@
    "file": "eurusd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 533,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 534,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "USDJPY=X",
@@ -271,9 +271,9 @@
    "file": "usdjpy.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 532,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 533,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "GBPUSD=X",
@@ -285,9 +285,9 @@
    "file": "gbpusd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 534,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 535,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "AUDUSD=X",
@@ -299,9 +299,9 @@
    "file": "audusd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 535,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 536,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "USDCNY=X",
@@ -313,9 +313,9 @@
    "file": "usdcny.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 535,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 536,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "USDHKD=X",
@@ -327,9 +327,9 @@
    "file": "usdhkd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 535,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 536,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "USDKRW=X",
@@ -341,9 +341,9 @@
    "file": "usdkrw.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 535,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 536,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "USDTWD=X",
@@ -355,9 +355,9 @@
    "file": "usdtwd.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 533,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 534,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "USDTHB=X",
@@ -369,9 +369,9 @@
    "file": "usdthb.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 533,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 534,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "USDIDR=X",
@@ -383,9 +383,9 @@
    "file": "usdidr.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 535,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 536,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "DX-Y.NYB",
@@ -397,9 +397,9 @@
    "file": "dxy.csv",
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 517,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 518,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "BZ=F",
@@ -409,11 +409,18 @@
    "tv": "ICEEUR:BRN1!",
    "decimals": 2,
    "file": "brent.csv",
+   "contract": "BZG27.NYM",
+   "roll": {
+    "from": null,
+    "to": "BZG27.NYM",
+    "on": "2026-12-15",
+    "ratio": 1.0
+   },
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 517,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 518,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "CL=F",
@@ -423,11 +430,18 @@
    "tv": "NYMEX:CL1!",
    "decimals": 2,
    "file": "wti.csv",
+   "contract": "CLG27.NYM",
+   "roll": {
+    "from": null,
+    "to": "CLG27.NYM",
+    "on": "2026-12-15",
+    "ratio": 0.994874
+   },
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 517,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 518,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "GC=F",
@@ -437,11 +451,18 @@
    "tv": "COMEX:GC1!",
    "decimals": 1,
    "file": "gold.csv",
+   "contract": "GCG27.CMX",
+   "roll": {
+    "from": null,
+    "to": "GCG27.CMX",
+    "on": "2026-12-15",
+    "ratio": 1.0
+   },
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 517,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 518,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "SI=F",
@@ -451,11 +472,18 @@
    "tv": "COMEX:SI1!",
    "decimals": 3,
    "file": "silver.csv",
+   "contract": "SIH27.CMX",
+   "roll": {
+    "from": null,
+    "to": "SIH27.CMX",
+    "on": "2026-12-15",
+    "ratio": 1.009223
+   },
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 517,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 518,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "HG=F",
@@ -465,11 +493,18 @@
    "tv": "COMEX:HG1!",
    "decimals": 4,
    "file": "copper.csv",
+   "contract": "HGH27.CMX",
+   "roll": {
+    "from": null,
+    "to": "HGH27.CMX",
+    "on": "2026-12-15",
+    "ratio": 1.013731
+   },
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 517,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 518,
+   "last_date": "2026-12-30"
   },
   {
    "symbol": "NG=F",
@@ -479,11 +514,18 @@
    "tv": "NYMEX:NG1!",
    "decimals": 3,
    "file": "natgas.csv",
+   "contract": "NGG27.NYM",
+   "roll": {
+    "from": null,
+    "to": "NGG27.NYM",
+    "on": "2026-12-15",
+    "ratio": 0.866303
+   },
    "ok": true,
    "error": null,
-   "last_ok_run": "2026-12-29T22:40:42+00:00",
-   "rows": 517,
-   "last_date": "2026-12-29"
+   "last_ok_run": "2026-12-30T23:47:56+00:00",
+   "rows": 518,
+   "last_date": "2026-12-30"
   }
  ]
 }
