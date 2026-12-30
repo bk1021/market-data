@@ -10,6 +10,15 @@ Output (all under data/):
   status.json   what was updated, the last good date per symbol, and any errors
 
 To add or remove a market, edit the SYMBOLS list only.
+
+Futures (Brent, WTI, gold, silver, copper, natural gas) are fetched from one
+named contract at a time, not Yahoo's "=F" line. Around each monthly switch,
+Yahoo's =F history stays on the expiring contract while its newest row comes
+from the next one, so the day's change mixed two contracts (Brent showed
+-3.58% on Dec 29, 2026 when the March contract fell about 1.3%). When the job
+moves to the next contract, every older row is scaled by next/old on a day
+both traded, so consecutive closes always compare like with like and the
+latest price is the real price of the contract in use. See FUTURES below.
 """
 
 import csv
@@ -63,6 +72,23 @@ SYMBOLS = [
     ("HG=F", "copper", "Copper", "Commodities", "COMEX:HG1!", 4),
     ("NG=F", "natgas", "Natural gas", "Commodities", "NYMEX:NG1!", 3),
 ]
+
+# Named contracts for the futures above, so every close in a file comes from
+# the same contract as its neighbour. Yahoo ticker: root + month code + yy +
+# exchange, e.g. BZH27.NYM = Brent March 2027.
+#   file id: (root, exchange, contract months, months before, day of month)
+# The job moves to the next contract on that day of the month that many
+# months before the contract month: a few days before the contract stops
+# trading (crude, gas) or before delivery notices start (metals).
+FUTURES = {
+    "brent": ("BZ", "NYM", range(1, 13), 2, 25),    # expires last business day 2 months before
+    "wti": ("CL", "NYM", range(1, 13), 1, 15),      # expires about the 20th of the month before
+    "natgas": ("NG", "NYM", range(1, 13), 1, 20),   # expires 3 business days before the month
+    "gold": ("GC", "CMX", (2, 4, 6, 8, 10, 12), 1, 24),
+    "silver": ("SI", "CMX", (3, 5, 7, 9, 12), 1, 24),
+    "copper": ("HG", "CMX", (3, 5, 7, 9, 12), 1, 24),
+}
+MONTH_CODES = "FGHJKMNQUVXZ"
 
 DATA_DIR = "data"
 BACKFILL_DAYS = 2 * 366     # first run
@@ -138,6 +164,40 @@ def fill_from_backup(sid, rows, start):
     return added
 
 
+def active_contract(sid, day):
+    """The Yahoo ticker of the contract this file follows on `day`."""
+    root, exch, months, before, roll_day = FUTURES[sid]
+    for k in range(0, 30):
+        y, m = day.year + (day.month - 1 + k) // 12, (day.month - 1 + k) % 12 + 1
+        if m not in months:
+            continue
+        ry, rm = y + (m - 1 - before) // 12, (m - 1 - before) % 12 + 1
+        if date(ry, rm, roll_day) > day:
+            return f"{root}{MONTH_CODES[m - 1]}{y % 100:02d}.{exch}"
+    raise RuntimeError(f"no contract found for {sid}")
+
+
+def fetch_future(sid, rows, start, prev_contract, today):
+    """Bars of the contract in use, with `rows` scaled in place when the
+    contract changes. Returns (bars, contract, roll info or None)."""
+    contract = active_contract(sid, today)
+    new = fetch(contract, start, retries=2)  # fail fast; the =F line is the fallback
+    roll = None
+    if contract != prev_contract and rows:
+        common = sorted(d for d in new if d in rows)
+        if not common:
+            raise RuntimeError(f"{contract} shares no day with the saved file")
+        d = common[0]  # earliest day in the re-fetched window: a settled bar of the old series
+        ratio = new[d][3] / rows[d][3]
+        if not 0.8 < ratio < 1.25:
+            raise RuntimeError(f"{contract} close {new[d][3]} vs saved {rows[d][3]} on {d} is too far apart")
+        for k in rows:
+            rows[k] = [v * ratio for v in rows[k]]
+        roll = {"from": prev_contract, "to": contract, "on": d, "ratio": round(ratio, 6)}
+        print(f"roll {sid:10} {prev_contract} -> {contract}: older rows x {ratio:.5f} (closes on {d})")
+    return new, contract, roll
+
+
 def read_csv(path):
     rows = {}
     if os.path.exists(path):
@@ -157,14 +217,14 @@ def write_csv(path, rows, decimals):
     os.replace(tmp, path)
 
 
-def fetch(symbol, start):
+def fetch(symbol, start, retries=RETRIES):
     """Daily bars from `start` (a date) to now, as {date: [o, h, l, c]}."""
     # Ask for bars up to two days ahead. With no end date, yfinance stops at
     # "now" and drops the newest Asian bar after Asia's midnight, so Asian
     # indices came in a day behind.
     end = date.today() + timedelta(days=2)
     last_err = None
-    for attempt in range(RETRIES):
+    for attempt in range(retries):
         try:
             df = yf.Ticker(symbol).history(start=start.isoformat(), end=end.isoformat(),
                                            interval="1d", auto_adjust=False, actions=False)
@@ -215,7 +275,22 @@ def main():
         else:
             start = date.fromisoformat(max(rows)) - timedelta(days=OVERLAP_DAYS)
         try:
-            new = fetch(sym, start)
+            if sid in FUTURES:
+                prev_contract = old.get(sid, {}).get("contract")
+                try:
+                    new, contract, roll = fetch_future(sid, rows, start, prev_contract, today)
+                    entry["contract"] = contract
+                    if roll:
+                        entry["roll"] = roll
+                except Exception as e:
+                    # Keep the dashboard fed from Yahoo's =F line; its newest
+                    # day may then mix two contracts again.
+                    print(f"warn {sid:10} named contract failed, using {sym}: {str(e)[:150]}")
+                    new = fetch(sym, start)
+                    entry["contract"] = prev_contract
+                    entry["contract_error"] = str(e)[:200]
+            else:
+                new = fetch(sym, start)
             rows.update(new)
             added = fill_from_backup(sid, rows, start)
             if added:
@@ -230,6 +305,9 @@ def main():
             failures += 1
             prev = old.get(sid, {})
             entry.update(ok=False, error=str(e)[:200], last_ok_run=prev.get("last_ok_run"))
+            if sid in FUTURES:  # nothing was saved, so the file still follows the old contract
+                entry.pop("roll", None)
+                entry["contract"] = prev.get("contract")
             print(f"FAIL {sym:10} {e}", file=sys.stderr)
         entry["rows"] = len(rows)
         entry["last_date"] = max(rows) if rows else None
